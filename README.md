@@ -52,15 +52,17 @@ To download ZIP with the project use this link:
 1. Open Terminal and navigate to the project directory.
 2. Install dependencies if necessary (See [Preconditions](https://github.com/Eques72/PlaylistArchiver?tab=readme-ov-file#preconditions))
 3. Run the CLI tool with the appropriate command:  
-`python src/main_cli.py --mode <1, 2 or 3> --url "<playlist URL>" "<playlist URL>" --ch_id ABCDE123FG --choices 11111 --path <Input file or output directory>`  
-Eg: `python src/main_cli.py --mode 1 --url "https://www.youtube.com/playlist?list=PLbpi6ZahtOH4e5qqR_-Fz0fx64qxYPI5W" --choices 11100 --path C:\Users\user\Desktop\`
+> `python src/main_cli.py --mode <1, 2 or 3> --url "<playlist URL>" "<playlist URL>" --ch_id ABCDE123FG --choices 11111 --path <Input file or output directory>`  
+
+Eg: 
+>`python src/main_cli.py --mode 1 --url "https://www.youtube.com/playlist?list=PLbpi6ZahtOH4e5qqR_-Fz0fx64qxYPI5W" --choices 11100 --path C:\Users\user\Desktop\`
 #### Flags:
-  -h, --help           show this help message and exit
-  --mode MODE          Mode of operation: 1 - Create new Archive 2 - Update Archive 3 - Export to Spotify
-  --url URL [URL ...]  (OPTIONAL) A valid URL to a playlist/s. Separated by space. Each in quotation marks
-  --choices CHOICES    (OPTIONAL) Video parameters selection (channelId, channelTitle, description, videoPublishedAt, thumbnail), in binary e.g. 10011
-  --ch_id CH_ID        (OPTIONAL) A valid YT Chanel ID.
-  --path PATH          (OPTIONAL) Full path to a file or save directory.
+- -h, --help           show this help message and exit
+- --mode MODE          Mode of operation: 1 - Create new Archive 2 - Update Archive 3 - Export to Spotify
+- --url URL [URL ...]  (OPTIONAL) A valid URL to a playlist/s. Separated by space. Each in quotation marks
+- --choices CHOICES    (OPTIONAL) Video parameters selection (channelId, channelTitle, description, videoPublishedAt, thumbnail), in binary e.g. 10011
+- -ch_id CH_ID        (OPTIONAL) A valid YT Chanel ID.
+- --path PATH          (OPTIONAL) Full path to a file or save directory.
 
 ### GUI usage
 1. Ensure you have a compatible OS and dependencies installed.
