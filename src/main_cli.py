@@ -19,20 +19,28 @@ if __name__ == "__main__":
     )
 
     parser.add_argument(
-    "--single",
-    action="store_true",
-    required=False,
-    default=False,
-    help="1 - Single playlist mode, 2 - Multiple playlist mode",
+        "--url",
+        type=str,
+        nargs="+",
+        required=False,
+        default=[],
+        help="A valid URL to a playlist/s. Separated by space. In quotation marks"
     )
 
     parser.add_argument(
-        "--url",
+        "--choices",
+        type=str,
+        default="11111",
+        help="Video parameters selection (channelId, channelTitle, description, videoPublishedAt, thumbnail)"
+    )
+
+    parser.add_argument(
+        "--ch_id",
         type=str,
         required=False,
-        help="A valid URL to a playlist or chanel ID."
+        help="A valid YT Chanel ID."
     )
-    
+
     parser.add_argument(
         "--path",
         type=str,
@@ -41,21 +49,23 @@ if __name__ == "__main__":
     )
     
     args = parser.parse_args()
-    
-    print(f"URL: {args.url}")
-    print(f"Path: {args.path}")
-    print(f"single: {args.single}")
-    print(f"mode: {args.mode}")
-    
+        
     if args.mode == 1:
-        choices = pM.default_video_params.copy()
-        if args.single:
-            pM.create_new_playlist_record(args.url, choices)
-            pM.save_playlist_record(os.path.join(args.path, pM.get_playlist_name(sanitized=True)+".json"), remove_from_list=True)
-        else:
-            pM.create_multiple_new_playlist_records(args.url, choices)
+        if len(args.choices) != len(pM.default_video_params) or not set(args.choices) <= {"0", "1"}:
+            parser.error("--choices must contain exactly 5 binary digits (e.g. 10110)")
+        choices = dict(zip(
+            pM.default_video_params.keys(),
+            map(bool, map(int, args.choices))
+        ))
+        if args.ch_id:
+            pM.create_multiple_new_playlist_records_from_channel(args.ch_id, choices)
             pM.save_multiple_playlist_records(os.path.split(args.path)[0], True, True)
-        print("Archive/s created successfully.")
+            print(f"Archive/s for channel {args.ch_id} created successfully.")
+        if args.url:
+            for u in args.url:
+                pM.create_new_playlist_record(u, choices)
+                pM.save_playlist_record(os.path.join(args.path, pM.get_playlist_name(sanitized=True)+".json"), remove_from_list=True)
+                print(f"Archive for {u} created successfully.")
     elif args.mode == 2:
         pM.load_playlist_record(args.path)
         n,m,mm = pM.compare_playlist_record_with_online()
@@ -75,4 +85,3 @@ if __name__ == "__main__":
         print(f"Playlist exported successfully with {added_elements} elements.")
     print("App executed successfully.")
 
-#python main_cli.py --mode 1 --single --url https://www.youtube.com/playlist?list=PLUIixndCOJ8yNBH3FmtlUTxDj-sfBxPEx --path C:\Users\user\Desktop\Newfolder

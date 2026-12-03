@@ -52,19 +52,20 @@ To download ZIP with the project use this link:
 1. Open Terminal and navigate to the project directory.
 2. Install dependencies if necessary (See [Preconditions](https://github.com/Eques72/PlaylistArchiver?tab=readme-ov-file#preconditions))
 3. Run the CLI tool with the appropriate command:  
-`python main_cli.py --mode <1, 2 or 3> --single --url <URL to a playlist or channel ID> --path <Input file or output directory>`  
-Eg: `python main_cli.py --mode 1 --single --url https://www.youtube.com/playlist?list=PLbpi6ZahtOH4e5qqR_-Fz0fx64qxYPI5W --path C:\Users\user\Desktop\`
+`python src/main_cli.py --mode <1, 2 or 3> --url "<playlist URL>" "<playlist URL>" --ch_id ABCDE123FG --choices 11111 --path <Input file or output directory>`  
+Eg: `python src/main_cli.py --mode 1 --url "https://www.youtube.com/playlist?list=PLbpi6ZahtOH4e5qqR_-Fz0fx64qxYPI5W" --choices 11100 --path C:\Users\user\Desktop\`
 #### Flags:
-- --mode - Accepts numbers 1, 2 and 3. 1 opens app in 'Create new Archive' mode, 2 opens app in 'Update Archive' mode, 2 opens app in 'Export to Spotify' mode,
-- --single - Optional flag that can be used in mode 1, when provided, program expects playlist URL in --url flag, when absent program expects channel id instead,
-- --url - must be provided in mode 1, should contain an URL to a public or non-public playlist or valid channel id,
-- --path - In mode 1 path should specify an writable output directory, in mode 2 and 3 path should point to a json archive file created in mode 1,
-- --help - Will show all available flags.
+  -h, --help           show this help message and exit
+  --mode MODE          Mode of operation: 1 - Create new Archive 2 - Update Archive 3 - Export to Spotify
+  --url URL [URL ...]  (OPTIONAL) A valid URL to a playlist/s. Separated by space. Each in quotation marks
+  --choices CHOICES    (OPTIONAL) Video parameters selection (channelId, channelTitle, description, videoPublishedAt, thumbnail), in binary e.g. 10011
+  --ch_id CH_ID        (OPTIONAL) A valid YT Chanel ID.
+  --path PATH          (OPTIONAL) Full path to a file or save directory.
 
 ### GUI usage
 1. Ensure you have a compatible OS and dependencies installed.
 2. Open Terminal and navigate to the project directory.
-3. Run the GUI app with the appropriate command: `python main.py`
+3. Run the GUI app with the appropriate command: `python src/main.py`
 4. Follow the on-screen instructions to use the GUI.
 
 ### Custom Front

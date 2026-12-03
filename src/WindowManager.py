@@ -286,7 +286,7 @@ class WindowManager:
             choices[list(choices.keys())[i]] = self.checkbox_var_list[i].get()
         try:
             if self.state.get() == 1:
-                playlist_manager.create_multiple_new_playlist_records(addressEntered, choices)
+                playlist_manager.create_multiple_new_playlist_records_from_channel(addressEntered, choices)
                 pass
             elif self.state.get() == 0:
                 playlist_manager.create_new_playlist_record(addressEntered, choices)
