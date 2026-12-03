@@ -3,6 +3,7 @@ from Caller import Caller
 import json
 from enum import Enum
 import re
+from pathlib import Path
 import os
 
 class ManagerState(Enum):
@@ -45,7 +46,7 @@ class PlaylistManager:
             self.state = desired_next_state
         return True
     
-    def create_multiple_new_playlist_records(self, channel_address, includes) -> None:
+    def create_multiple_new_playlist_records_from_channel(self, channel_address, includes) -> None:
         if not self.__handle_state(ManagerState.FREE, ManagerState.CREATING_MULTIPLE):
             return
         try:
@@ -155,12 +156,19 @@ class PlaylistManager:
     def save_playlist_record(self, filepath:str, playlist_index:int=0, remove_from_list:bool=False, safe_to_save:bool=True) -> None:
         if not safe_to_save and playlist_index < 0 or playlist_index >= len(self.playlist_data):
             print("Playlist index out of range or no playlist data")
-            return False
-        with open(filepath, "w", -1, "utf-8") as file:
-            file.write(json.dumps(self.playlist_data[playlist_index], ensure_ascii=False, indent=4))
+            return
+        try:
+            Path(filepath).parent.mkdir(parents=True, exist_ok=True)
+            with open(filepath, "w", -1, "utf-8") as file:
+                file.write(json.dumps(self.playlist_data[playlist_index], ensure_ascii=False, indent=4))
+                if remove_from_list:
+                    self.playlist_data.pop(playlist_index)
+            print("Playlist saved to file: " + filepath)
+        except(FileNotFoundError):
+            print("Path to a target directory inccorect")
             if remove_from_list:
                 self.playlist_data.pop(playlist_index)
-        print("Playlist saved to file: " + filepath)
+            return False
         return True
 
     def save_multiple_playlist_records(self, filepath:str, safe_to_save:bool=True, get_unique_names=True) -> None:
